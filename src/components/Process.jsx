@@ -1,93 +1,52 @@
-function IconIntuition() {
-  return (
-    <svg viewBox="0 0 40 40" fill="none" className="size-8" aria-hidden>
-      <path
-        d="M20 6c6 4 10 9 10 15 0 6-4 10-10 10S10 27 10 21c0-6 4-11 10-15Z"
-        stroke="currentColor"
-        strokeWidth="0.8"
-      />
-      <path
-        d="M20 12c3.5 2.5 5.5 5.5 5.5 9s-2 5.5-5.5 5.5S14.5 25 14.5 21s2-6.5 5.5-9Z"
-        stroke="currentColor"
-        strokeWidth="0.8"
-      />
-      <path
-        d="M20 18c1.5 1 2.2 2.2 2.2 3.5S21.5 25 20 25s-2.2-1.2-2.2-3.5S18.5 19 20 18Z"
-        stroke="currentColor"
-        strokeWidth="0.8"
-      />
-    </svg>
-  )
-}
-
-function IconShape() {
-  return (
-    <svg viewBox="0 0 40 40" fill="none" className="size-8" aria-hidden>
-      <path
-        d="M12 28c2-8 6-14 12-18"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        strokeLinecap="round"
-      />
-      <path
-        d="M18 22c3-1 6 .5 7 3.5"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        strokeLinecap="round"
-      />
-      <circle cx="26" cy="12" r="3.2" stroke="currentColor" strokeWidth="0.8" />
-      <path
-        d="M10 30c2.5-1 5-1 8 .5"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
-}
-
-function IconEssence() {
-  return (
-    <svg viewBox="0 0 40 40" fill="none" className="size-8" aria-hidden>
-      <circle cx="20" cy="20" r="11" stroke="currentColor" strokeWidth="0.8" />
-      <path
-        d="M20 9c2.5 4 4 7.5 4 11s-1.5 7-4 11c-2.5-4-4-7.5-4-11s1.5-7 4-11Z"
-        stroke="currentColor"
-        strokeWidth="0.8"
-      />
-      <path d="M10 20h20" stroke="currentColor" strokeWidth="0.8" />
-      <path
-        d="M12 15c5 1.5 11 1.5 16 0M12 25c5-1.5 11-1.5 16 0"
-        stroke="currentColor"
-        strokeWidth="0.7"
-      />
-    </svg>
-  )
-}
-
 const STEPS = [
-  { label: 'INTUITION', Icon: IconIntuition },
-  { label: 'SHAPE', Icon: IconShape },
-  { label: 'ESSENCE', Icon: IconEssence },
+  { label: 'INTUITION', src: '/img/process-1-nbg.png' },
+  { label: 'SHAPE', src: '/img/process-2-nbg.png' },
+  { label: 'ESSENCE', src: '/img/process-3-nbg.png' },
 ]
 
 export default function Process() {
   return (
-    <div className="process-block">
-      <p className="mb-4 text-[9px] font-light tracking-[0.32em] text-muted">
-        THE PROCESS
-      </p>
-      <div className="flex items-start gap-7">
-        {STEPS.map(({ label, Icon }) => (
-          <div key={label} className="flex flex-col items-center gap-2">
-            <span className="text-ink-soft">
-              <Icon />
-            </span>
-            <span className="text-[8px] font-light tracking-[0.24em] text-muted">
-              {label}
-            </span>
+    <div
+      className="process-block relative min-w-[280px]"
+      style={{ transform: 'translate(33px, 19px)' }}
+    >
+      <img
+        src="/img/brush.png"
+        alt=""
+        className="pointer-events-none absolute top-1/2 left-1/2 z-0 max-w-none mix-blend-multiply"
+        style={{
+          width: '194%',
+          transform:
+            'translate(calc(-50% + -58px), calc(-50% + 18px)) rotate(-22deg)',
+        }}
+      />
+
+      <div className="relative z-10 bg-sand px-4 pt-4 pb-5 shadow-[0_12px_40px_-18px_rgba(0,0,0,0.35)]">
+        <div className="mb-5 flex items-center">
+          <p className="shrink-0 pr-3 text-[9px] font-light tracking-[0.32em] text-ink">
+            THE PROCESS
+          </p>
+          <div className="relative h-px flex-1 bg-ink/30">
+            <span
+              className="absolute top-0 right-0 h-32 w-px"
+              style={{
+                background:
+                  'linear-gradient(to bottom, rgba(26,26,26,0.3), transparent)',
+              }}
+            />
           </div>
-        ))}
+        </div>
+
+        <div className="flex items-start justify-between gap-5 pr-3">
+          {STEPS.map(({ label, src }) => (
+            <div key={label} className="flex flex-col items-center gap-2">
+              <img src={src} alt="" className="h-16 w-auto" />
+              <span className="text-[8px] font-light tracking-[0.24em] text-muted">
+                {label}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   )

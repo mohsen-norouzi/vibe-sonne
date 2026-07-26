@@ -45,19 +45,19 @@ export default function App() {
           },
           '-=0.65',
         )
+        // .from(
+        //   '.shell-img, .branch-img, .plaster-img',
+        //   {
+        //     y: 18,
+        //     opacity: 0,
+        //     duration: 0.85,
+        //     stagger: 0.08,
+        //     clearProps: 'transform,opacity',
+        //   },
+        //   '-=0.55',
+        // )
         .from(
-          '.shell-img, .branch-img, .plaster-img',
-          {
-            y: 18,
-            opacity: 0,
-            duration: 0.85,
-            stagger: 0.08,
-            clearProps: 'transform,opacity',
-          },
-          '-=0.55',
-        )
-        .from(
-          '.quote-block, .stamp-block, .process-block, .scroll-block, .side-nav',
+          '.quote-block, .stamp-block, .scroll-block, .side-nav',
           {
             y: 14,
             opacity: 0,
@@ -67,24 +67,33 @@ export default function App() {
           },
           '-=0.6',
         )
+        .from(
+          '.process-block',
+          {
+            opacity: 0,
+            duration: 0.7,
+            clearProps: 'opacity',
+          },
+          '-=0.55',
+        )
 
-      gsap.to('.shell-img', {
-        y: '+=7',
-        duration: 4.8,
-        yoyo: true,
-        repeat: -1,
-        ease: 'sine.inOut',
-        delay: 2,
-      })
+      // gsap.to('.shell-img', {
+      //   y: '+=7',
+      //   duration: 4.8,
+      //   yoyo: true,
+      //   repeat: -1,
+      //   ease: 'sine.inOut',
+      //   delay: 2,
+      // })
 
-      gsap.to('.branch-img', {
-        rotate: '+=1.8',
-        duration: 5.8,
-        yoyo: true,
-        repeat: -1,
-        ease: 'sine.inOut',
-        delay: 2.2,
-      })
+      // gsap.to('.branch-img', {
+      //   rotate: '+=1.8',
+      //   duration: 5.8,
+      //   yoyo: true,
+      //   repeat: -1,
+      //   ease: 'sine.inOut',
+      //   delay: 2.2,
+      // })
     }, rootRef)
 
     return () => ctx.revert()
@@ -145,19 +154,23 @@ export default function App() {
         </section>
 
         {/* Quote */}
-        <blockquote className="quote-block absolute top-[12%] right-[9%] z-20 w-[210px] text-right xl:right-[11%]">
-          <span className="font-serif text-[48px] leading-none text-ink/20">
+        <blockquote className="quote-block absolute top-[12%] right-[9%] z-20 w-[230px] text-left xl:right-[11%]">
+          <span className="mb-1.5 block font-serif text-[38px] leading-none text-bronze">
             “
           </span>
-          <p className="-mt-4 text-[13px] leading-[1.58] font-light text-ink-soft">
+          <p className="text-[14px] leading-[1.62] font-light tracking-[0.01em] text-ink">
             I shape what I feel,
             <br />
             to reveal what words
             <br />
             cannot hold.
           </p>
-          <footer className="mt-2.5 font-script text-[28px] leading-none text-bronze">
-            Vibe Sonne
+          <footer className="mt-5">
+            <img
+              src="/img/signature.png"
+              alt="Vibe Sonne"
+              style={{ width: 150 }}
+            />
           </footer>
         </blockquote>
 
@@ -252,15 +265,23 @@ export default function App() {
           <HeroVisual />
         </div>
 
-        <blockquote className="quote-block max-w-xs">
-          <span className="font-serif text-[42px] leading-none text-ink/20">
+        <blockquote className="quote-block max-w-[230px] text-left">
+          <span className="mb-1.5 block font-serif text-[38px] leading-none text-bronze">
             “
           </span>
-          <p className="-mt-3 text-[13px] leading-[1.55] font-light text-ink-soft">
-            I shape what I feel, to reveal what words cannot hold.
+          <p className="text-[14px] leading-[1.62] font-light tracking-[0.01em] text-ink">
+            I shape what I feel,
+            <br />
+            to reveal what words
+            <br />
+            cannot hold.
           </p>
-          <footer className="mt-2 font-script text-[26px] text-bronze">
-            Vibe Sonne
+          <footer className="mt-5">
+            <img
+              src="/img/signature.png"
+              alt="Vibe Sonne"
+              style={{ width: 150 }}
+            />
           </footer>
         </blockquote>
 
