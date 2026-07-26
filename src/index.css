@@ -127,48 +127,9 @@ body {
   }
 }
 
-/* Intro — DEMOS-style calm canvas */
+/* Intro gate */
 .intro-gate {
   background-color: var(--color-sand);
-}
-
-.intro-gate-grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.35;
-  background-image: radial-gradient(
-    rgba(26, 26, 26, 0.03) 0.6px,
-    transparent 0.6px
-  );
-  background-size: 3px 3px;
-}
-
-.intro-gate-leaf {
-  position: absolute;
-  top: -8%;
-  left: -6%;
-  width: min(52vw, 420px);
-  height: min(48vw, 380px);
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 55% 40% at 35% 45%,
-      rgba(90, 78, 64, 0.11),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 35% 50% at 55% 30%,
-      rgba(70, 60, 48, 0.08),
-      transparent 68%
-    ),
-    radial-gradient(
-      ellipse 40% 35% at 25% 60%,
-      rgba(100, 88, 70, 0.07),
-      transparent 65%
-    );
-  filter: blur(18px);
-  transform: rotate(-12deg);
 }
 
 .intro-gate-btn {

@@ -124,8 +124,11 @@ export default function BackgroundMusic({ onEnter }) {
   if (!entered) {
     return (
       <div className="intro-gate fixed inset-0 z-[100] flex items-center justify-center overflow-hidden">
-        <span className="intro-gate-leaf" aria-hidden />
-        <span className="intro-gate-grain" aria-hidden />
+        <img
+          src="/img/intro-bg.jpg"
+          alt=""
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        />
 
         <div className="relative z-10 flex w-full max-w-md flex-col items-center px-8">
           <img
