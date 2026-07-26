@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { useControls } from 'leva'
 import Header from './components/Header'
 import HeroVisual from './components/HeroVisual'
 import CircularStamp from './components/CircularStamp'
@@ -11,23 +10,21 @@ const SECTIONS = ['01', '02', '03', '04', '05']
 export default function App() {
   const rootRef = useRef(null)
 
-  const quote = useControls('Quote', {
-    x: { value: 0, min: -300, max: 300, step: 1 },
-    y: { value: 0, min: -300, max: 300, step: 1 },
-    scale: { value: 1, min: 0.5, max: 2, step: 0.01 },
-  })
-
   useEffect(() => {
     const ctx = gsap.context(() => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (reduced) return
+      if (reduced) {
+        gsap.set('.textures-img', { opacity: 1 })
+        return
+      }
 
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
-      tl.from('.header-anim', {
-        y: -12,
+      tl.from('.header-brand, .header-nav-item, .header-menu', {
+        y: -28,
         opacity: 0,
-        duration: 0.75,
+        duration: 0.85,
+        stagger: 0.06,
         clearProps: 'transform,opacity',
       })
         .from(
@@ -39,7 +36,7 @@ export default function App() {
             stagger: 0.06,
             clearProps: 'transform,opacity',
           },
-          '-=0.35',
+          '-=0.45',
         )
         .from(
           '.arch-frame',
@@ -82,6 +79,12 @@ export default function App() {
             clearProps: 'opacity',
           },
           '-=0.55',
+        )
+        .fromTo(
+          '.textures-img',
+          { opacity: 0 },
+          { opacity: 1, duration: 1.15, ease: 'power2.out' },
+          '-=0.35',
         )
 
       // gsap.to('.shell-img', {
@@ -164,11 +167,27 @@ export default function App() {
           <HeroVisual />
         </section>
 
+        {/* Textures wordmark — fade only on img */}
+        <div
+          className="pointer-events-none absolute top-1/2 left-1/2 z-20 w-[220px] xl:w-[260px]"
+          style={{
+            transform: 'translate(calc(-50% + -242px), calc(-50% + 190px)) scale(0.31)',
+            opacity: 0.75,
+          }}
+        >
+          <img
+            src="/img/textures.png"
+            alt=""
+            aria-hidden
+            className="textures-img w-full opacity-0"
+          />
+        </div>
+
         {/* Quote */}
         <blockquote
           className="quote-block absolute top-[12%] right-[9%] z-20 w-[230px] text-left xl:right-[11%]"
           style={{
-            transform: `translate(${quote.x}px, ${quote.y}px) scale(${quote.scale})`,
+            transform: 'translate(103px, -69px) scale(1)',
             transformOrigin: 'top right',
           }}
         >
@@ -222,8 +241,21 @@ export default function App() {
           ))}
         </nav>
 
+        {/* Left vertical stack — absolute only, out of flow */}
+        <div
+          className="pointer-events-none absolute bottom-[calc(1.5rem+3.4rem)] left-3 z-30 flex w-11 flex-col items-center xl:bottom-[calc(2rem+3.4rem)] xl:left-5"
+          aria-hidden
+        >
+          <img src="/img/ball.png" alt="" className="size-[7px]" />
+          <span className="mt-2.5 h-3.5 w-px bg-line" />
+          <p className="mt-3 [writing-mode:vertical-rl] rotate-180 text-[8.5px] font-light tracking-[0.38em] text-muted whitespace-nowrap">
+            SCANDINAVIAN ARTIST &amp; SCULPTOR
+          </p>
+          <span className="mt-3 h-40 w-px bg-line" />
+        </div>
+
         {/* Bottom left scroll */}
-        <div className="scroll-block absolute bottom-[8%] left-[5%] z-30 flex items-center gap-4 xl:left-[6.5%]">
+        <div className="scroll-block absolute bottom-6 left-3 z-30 flex items-center gap-4 xl:bottom-8 xl:left-5">
           <div className="vs-badge flex size-11 items-center justify-center rounded-full border border-line">
             <span className="text-[10px] font-light tracking-[0.2em]">
               V<span className="mx-[3px] text-muted">/</span>S

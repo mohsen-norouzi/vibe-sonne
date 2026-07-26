@@ -1,24 +1,11 @@
-import { useControls } from 'leva'
 import Ball from './Ball'
 
 export default function HeroVisual() {
-  const main = useControls('Main image', {
-    x: { value: 0, min: -300, max: 300, step: 1 },
-    y: { value: 0, min: -300, max: 300, step: 1 },
-    scale: { value: 1, min: 0.4, max: 2, step: 0.01 },
-  })
-
-  const ball = useControls('Ball & line', {
-    x: { value: 0, min: -300, max: 300, step: 1 },
-    y: { value: 0, min: -300, max: 300, step: 1 },
-    scale: { value: 1, min: 0.4, max: 2.5, step: 0.01 },
-  })
-
   return (
     <div
       className="hero-visual relative mx-auto w-full max-w-[440px]"
       style={{
-        transform: `translate(${main.x}px, ${main.y}px) scale(${main.scale})`,
+        transform: 'translate(70px, 0px) scale(1.2)',
       }}
     >
       <img
@@ -30,7 +17,7 @@ export default function HeroVisual() {
       <div
         className="pointer-events-none absolute inset-y-[1%] left-1/2 z-30 w-8"
         style={{
-          transform: `translate(calc(-50% + ${ball.x}px), ${ball.y}px) scale(${ball.scale})`,
+          transform: 'translate(calc(-50% + -245px), -10px) scale(1)',
         }}
       >
         <span
