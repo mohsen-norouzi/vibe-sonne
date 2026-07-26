@@ -19,6 +19,13 @@ function getSharedAudio() {
 const TARGET_VOLUME = 0.45
 const FADE_MS = 1400
 
+const BAR_STYLE = {
+  '--bar-speed': '3s',
+  '--bar-ease': 'steps(3, jump-none)',
+  '--bar-min': '5px',
+  '--bar-max': '17px',
+}
+
 function fadeVolume(audio, from, to, ms, onDone) {
   const t0 = performance.now()
   const tick = (now) => {
@@ -119,14 +126,19 @@ export default function BackgroundMusic({ onEnter }) {
       <button
         type="button"
         onClick={enter}
-        className="fixed inset-0 z-[100] flex cursor-pointer items-center justify-center border-0 bg-sand"
+        className="intro-gate fixed inset-0 z-[100] flex cursor-pointer items-center justify-center border-0"
         aria-label="Enter site"
       >
-        <span className="pointer-events-none flex flex-col items-center gap-5">
-          <span className="font-serif text-[15px] font-medium tracking-[0.22em] text-ink">
-            VIBE.SONNE
+        <span className="intro-gate-glow" aria-hidden />
+        <span className="pointer-events-none relative z-10 flex flex-col items-center gap-5">
+          <span className="intro-gate-brand">
+            <img
+              src="/img/signature.png"
+              alt="Vibe Sonne"
+              className="h-auto w-[160px]"
+            />
           </span>
-          <span className="flex h-10 items-end gap-[3px]">
+          <span className="flex h-14 items-end gap-[3px]" style={BAR_STYLE}>
             {[0, 1, 2, 3].map((i) => (
               <span
                 key={i}
@@ -135,7 +147,7 @@ export default function BackgroundMusic({ onEnter }) {
               />
             ))}
           </span>
-          <span className="text-[10px] font-light tracking-[0.32em] text-ink/55">
+          <span className="intro-gate-cta text-[10px] font-light tracking-[0.32em] text-ink/60">
             CLICK TO ENTER
           </span>
         </span>
@@ -149,7 +161,8 @@ export default function BackgroundMusic({ onEnter }) {
       data-music-toggle
       onClick={toggle}
       aria-label={playing ? 'Stop music' : 'Play music'}
-      className="fixed bottom-6 left-1/2 z-50 flex h-8 -translate-x-1/2 items-end gap-[3px] px-2 lg:bottom-8"
+      className="fixed bottom-6 left-1/2 z-50 flex h-14 -translate-x-1/2 items-end gap-[3px] px-2 lg:bottom-8"
+      style={BAR_STYLE}
     >
       {[0, 1, 2, 3].map((i) => (
         <span

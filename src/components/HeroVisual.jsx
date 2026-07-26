@@ -1,29 +1,14 @@
 import { useEffect, useRef } from 'react'
-import { useControls } from 'leva'
 import Ball from './Ball'
 import { subscribeMusicPlaying } from '../musicSync'
 
 const ART_SRC = '/img/art-1.png'
-
 const MODES = ['mono', 'negative', 'monoNeg', 'silver', 'warm', 'cold']
+const HOLD_SEC = 2.34
 
 export default function HeroVisual() {
   const imgRef = useRef(null)
-  const cfgRef = useRef(null)
   const musicOnRef = useRef(false)
-
-  const color = useControls('Art color', {
-    enabled: true,
-    holdSec: { value: 2.38, min: 1, max: 10, step: 0.01, label: 'hold (sec)' },
-    mono: true,
-    negative: true,
-    monoNeg: true,
-    silver: true,
-    warm: true,
-    cold: true,
-  })
-
-  cfgRef.current = color
 
   useEffect(() => {
     const img = imgRef.current
@@ -47,11 +32,9 @@ export default function HeroVisual() {
       current = mode
     }
 
-    const pickMode = (cfg) => {
-      const pool = MODES.filter((m) => cfg[m])
-      if (!pool.length) return 'mono'
-      const others = pool.filter((m) => m !== current)
-      const list = others.length ? others : pool
+    const pickMode = () => {
+      const others = MODES.filter((m) => m !== current)
+      const list = others.length ? others : MODES
       return list[Math.floor(Math.random() * list.length)]
     }
 
@@ -62,15 +45,12 @@ export default function HeroVisual() {
 
     const tick = () => {
       if (killed) return
-      const cfg = cfgRef.current
-
-      if (!musicOnRef.current || !cfg?.enabled) {
+      if (!musicOnRef.current) {
         clearMode()
         return
       }
-
-      applyMode(pickMode(cfg))
-      timer = window.setTimeout(tick, cfg.holdSec * 1000)
+      applyMode(pickMode())
+      timer = window.setTimeout(tick, HOLD_SEC * 1000)
     }
 
     const startLoop = () => {
