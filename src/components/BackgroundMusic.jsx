@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
 import { setMusicPlaying } from '../musicSync'
 
 let sharedAudio = null
@@ -45,10 +46,41 @@ export default function BackgroundMusic({ onEnter }) {
   const [playing, setPlaying] = useState(false)
   const wantPlayRef = useRef(true)
   const unlockedRef = useRef(false)
+  const introRef = useRef(null)
 
   useEffect(() => {
     setMusicPlaying(playing)
   }, [playing])
+
+  useEffect(() => {
+    if (entered || !introRef.current) return
+
+    const ctx = gsap.context(() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (reduced) {
+        gsap.set('.intro-item, .intro-bg', { opacity: 1 })
+        return
+      }
+
+      gsap.set('.intro-item', { opacity: 0 })
+      gsap.set('.intro-bg', { opacity: 0 })
+
+      gsap
+        .timeline({ defaults: { ease: 'power2.out' } })
+        .to('.intro-bg', { opacity: 1, duration: 1.1 })
+        .to(
+          '.intro-item',
+          {
+            opacity: 1,
+            duration: 0.9,
+            stagger: 0.14,
+          },
+          '-=0.55',
+        )
+    }, introRef)
+
+    return () => ctx.revert()
+  }, [entered])
 
   useEffect(() => {
     const audio = getSharedAudio()
@@ -123,32 +155,35 @@ export default function BackgroundMusic({ onEnter }) {
 
   if (!entered) {
     return (
-      <div className="intro-gate fixed inset-0 z-[100] flex items-center justify-center overflow-hidden">
+      <div
+        ref={introRef}
+        className="intro-gate fixed inset-0 z-[100] flex items-center justify-center overflow-hidden"
+      >
         <img
           src="/img/intro-bg.jpg"
           alt=""
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          className="intro-bg pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0"
         />
 
         <div className="relative z-10 flex w-full max-w-md flex-col items-center px-8">
           <img
             src="/img/intro-logo.png"
             alt=""
-            className="h-[168px] w-auto object-contain sm:h-[190px]"
+            className="intro-item h-[168px] w-auto object-contain opacity-0 sm:h-[190px]"
           />
 
-          <h1 className="mt-10 font-serif text-[1.7rem] font-medium tracking-[0.38em] text-ink sm:text-[1.9rem]">
+          <h1 className="intro-item mt-10 font-serif text-[1.7rem] font-medium tracking-[0.38em] text-ink opacity-0 sm:text-[1.9rem]">
             VIBE.SONNE
           </h1>
-          <span className="mt-4 h-px w-11 bg-ink/18" />
-          <p className="mt-4 text-[9px] font-light tracking-[0.32em] text-ink/50">
+          <span className="intro-item mt-4 h-px w-11 bg-ink/18 opacity-0" />
+          <p className="intro-item mt-4 text-[9px] font-light tracking-[0.32em] text-ink/50 opacity-0">
             TEXTURES. SHAPES. ESSENCE.
           </p>
 
           <button
             type="button"
             onClick={enter}
-            className="intro-gate-btn mt-14 inline-flex items-center gap-3 border border-ink/18 bg-transparent px-10 py-[0.85rem] text-[10px] font-light tracking-[0.4em] text-ink transition-colors hover:border-ink/35"
+            className="intro-item intro-gate-btn mt-14 inline-flex items-center gap-3 border border-ink/18 bg-transparent px-10 py-[0.85rem] text-[10px] font-light tracking-[0.4em] text-ink opacity-0 transition-colors hover:border-ink/35"
           >
             ENTER
             <span aria-hidden className="text-[13px] tracking-normal">
