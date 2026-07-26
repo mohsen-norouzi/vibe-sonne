@@ -123,35 +123,37 @@ export default function BackgroundMusic({ onEnter }) {
 
   if (!entered) {
     return (
-      <button
-        type="button"
-        onClick={enter}
-        className="intro-gate fixed inset-0 z-[100] flex cursor-pointer items-center justify-center border-0"
-        aria-label="Enter site"
-      >
-        <span className="intro-gate-glow" aria-hidden />
-        <span className="pointer-events-none relative z-10 flex flex-col items-center gap-5">
-          <span className="intro-gate-brand">
-            <img
-              src="/img/signature.png"
-              alt="Vibe Sonne"
-              className="h-auto w-[160px]"
-            />
-          </span>
-          <span className="flex h-14 items-end gap-[3px]" style={BAR_STYLE}>
-            {[0, 1, 2, 3].map((i) => (
-              <span
-                key={i}
-                className="music-bar music-bar-on w-[2px] bg-ink"
-                style={{ animationDelay: `${i * 0.12}s` }}
-              />
-            ))}
-          </span>
-          <span className="intro-gate-cta text-[10px] font-light tracking-[0.32em] text-ink/60">
-            CLICK TO ENTER
-          </span>
-        </span>
-      </button>
+      <div className="intro-gate fixed inset-0 z-[100] flex items-center justify-center overflow-hidden">
+        <span className="intro-gate-leaf" aria-hidden />
+        <span className="intro-gate-grain" aria-hidden />
+
+        <div className="relative z-10 flex w-full max-w-md flex-col items-center px-8">
+          <img
+            src="/img/intro-logo.png"
+            alt=""
+            className="h-[168px] w-auto object-contain sm:h-[190px]"
+          />
+
+          <h1 className="mt-10 font-serif text-[1.7rem] font-medium tracking-[0.38em] text-ink sm:text-[1.9rem]">
+            VIBE.SONNE
+          </h1>
+          <span className="mt-4 h-px w-11 bg-ink/18" />
+          <p className="mt-4 text-[9px] font-light tracking-[0.32em] text-ink/50">
+            TEXTURES. SHAPES. ESSENCE.
+          </p>
+
+          <button
+            type="button"
+            onClick={enter}
+            className="intro-gate-btn mt-14 inline-flex items-center gap-3 border border-ink/18 bg-transparent px-10 py-[0.85rem] text-[10px] font-light tracking-[0.4em] text-ink transition-colors hover:border-ink/35"
+          >
+            ENTER
+            <span aria-hidden className="text-[13px] tracking-normal">
+              →
+            </span>
+          </button>
+        </div>
+      </div>
     )
   }
 
