@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { useControls } from 'leva'
 import Header from './components/Header'
 import HeroVisual from './components/HeroVisual'
 import CircularStamp from './components/CircularStamp'
@@ -9,6 +10,12 @@ const SECTIONS = ['01', '02', '03', '04', '05']
 
 export default function App() {
   const rootRef = useRef(null)
+
+  const quote = useControls('Quote', {
+    x: { value: 0, min: -300, max: 300, step: 1 },
+    y: { value: 0, min: -300, max: 300, step: 1 },
+    scale: { value: 1, min: 0.5, max: 2, step: 0.01 },
+  })
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -57,7 +64,7 @@ export default function App() {
         //   '-=0.55',
         // )
         .from(
-          '.quote-block, .stamp-block, .scroll-block, .side-nav',
+          '.stamp-block, .scroll-block, .side-nav',
           {
             y: 14,
             opacity: 0,
@@ -68,7 +75,7 @@ export default function App() {
           '-=0.6',
         )
         .from(
-          '.process-block',
+          '.quote-block, .process-block, .hero-visual',
           {
             opacity: 0,
             duration: 0.7,
@@ -121,7 +128,11 @@ export default function App() {
         {/* Left copy */}
         <section className="absolute top-[18%] left-[5%] z-20 w-[340px] xl:left-[6.5%]">
           <p className="hero-label mb-5 flex items-center gap-2.5 text-[9px] font-light tracking-[0.32em] text-muted">
-            <span className="size-[5px] shrink-0 rounded-full bg-bronze" />
+            <img
+              src="/img/ball.png"
+              alt=""
+              className="size-[9px]"
+            />
             SCANDINAVIAN ARTIST &amp; SCULPTOR
           </p>
 
@@ -154,7 +165,13 @@ export default function App() {
         </section>
 
         {/* Quote */}
-        <blockquote className="quote-block absolute top-[12%] right-[9%] z-20 w-[230px] text-left xl:right-[11%]">
+        <blockquote
+          className="quote-block absolute top-[12%] right-[9%] z-20 w-[230px] text-left xl:right-[11%]"
+          style={{
+            transform: `translate(${quote.x}px, ${quote.y}px) scale(${quote.scale})`,
+            transformOrigin: 'top right',
+          }}
+        >
           <span className="mb-1.5 block font-serif text-[38px] leading-none text-bronze">
             “
           </span>
@@ -236,7 +253,11 @@ export default function App() {
       {/* Mobile / tablet fallback */}
       <main className="relative mx-auto flex max-w-3xl flex-col px-6 pb-28 pt-8 lg:hidden">
         <p className="hero-label mb-5 flex items-center gap-2.5 text-[9px] font-light tracking-[0.3em] text-muted">
-          <span className="size-[5px] rounded-full bg-bronze" />
+          <img
+            src="/img/ball.png"
+            alt=""
+            className="size-[9px]"
+          />
           SCANDINAVIAN ARTIST &amp; SCULPTOR
         </p>
 
