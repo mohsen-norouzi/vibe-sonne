@@ -1,16 +1,20 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import Header from './components/Header'
 import HeroVisual from './components/HeroVisual'
 import CircularStamp from './components/CircularStamp'
 import Process from './components/Process'
+import BackgroundMusic from './components/BackgroundMusic'
 
 const SECTIONS = ['01', '02', '03', '04', '05']
 
 export default function App() {
   const rootRef = useRef(null)
+  const [entered, setEntered] = useState(false)
 
   useEffect(() => {
+    if (!entered) return
+
     const ctx = gsap.context(() => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       if (reduced) {
@@ -39,7 +43,7 @@ export default function App() {
           '-=0.45',
         )
         .from(
-          '.arch-frame',
+          '.arch-image',
           {
             y: 28,
             opacity: 0,
@@ -49,17 +53,6 @@ export default function App() {
           },
           '-=0.65',
         )
-        // .from(
-        //   '.shell-img, .branch-img, .plaster-img',
-        //   {
-        //     y: 18,
-        //     opacity: 0,
-        //     duration: 0.85,
-        //     stagger: 0.08,
-        //     clearProps: 'transform,opacity',
-        //   },
-        //   '-=0.55',
-        // )
         .from(
           '.stamp-block, .scroll-block, .side-nav',
           {
@@ -86,45 +79,35 @@ export default function App() {
           { opacity: 1, duration: 1.15, ease: 'power2.out' },
           '-=0.35',
         )
-
-      // gsap.to('.shell-img', {
-      //   y: '+=7',
-      //   duration: 4.8,
-      //   yoyo: true,
-      //   repeat: -1,
-      //   ease: 'sine.inOut',
-      //   delay: 2,
-      // })
-
-      // gsap.to('.branch-img', {
-      //   rotate: '+=1.8',
-      //   duration: 5.8,
-      //   yoyo: true,
-      //   repeat: -1,
-      //   ease: 'sine.inOut',
-      //   delay: 2.2,
-      // })
     }, rootRef)
 
     return () => ctx.revert()
-  }, [])
+  }, [entered])
 
   return (
     <div
       ref={rootRef}
       className="relative min-h-svh overflow-hidden bg-sand text-ink"
     >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-40 mix-blend-multiply"
-        style={{
-          backgroundImage:
-            'radial-gradient(ellipse at 18% 15%, rgba(166,124,82,0.07), transparent 42%), radial-gradient(ellipse at 78% 78%, rgba(26,26,26,0.035), transparent 38%)',
-        }}
-      />
+      <BackgroundMusic onEnter={() => setEntered(true)} />
 
-      <div className="header-anim relative z-50">
-        <Header />
-      </div>
+      <div
+        className={`transition-opacity duration-700 ${
+          entered ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+        aria-hidden={!entered}
+      >
+        <div
+          className="pointer-events-none absolute inset-0 opacity-40 mix-blend-multiply"
+          style={{
+            backgroundImage:
+              'radial-gradient(ellipse at 18% 15%, rgba(166,124,82,0.07), transparent 42%), radial-gradient(ellipse at 78% 78%, rgba(26,26,26,0.035), transparent 38%)',
+          }}
+        />
+
+        <div className="header-anim relative z-50">
+          <Header />
+        </div>
 
       {/* Desktop composition canvas */}
       <main className="relative mx-auto hidden h-[calc(100svh-72px)] max-w-[1500px] lg:block">
@@ -357,6 +340,7 @@ export default function App() {
           SCROLL TO DISCOVER
         </span>
       </footer>
+      </div>
     </div>
   )
 }

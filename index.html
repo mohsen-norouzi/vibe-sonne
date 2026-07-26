@@ -13,6 +13,14 @@
     />
   </head>
   <body>
+    <!-- Preload early so play() isn't racing a 6MB download -->
+    <audio
+      id="bg-music"
+      src="/next-level.mp3"
+      preload="auto"
+      loop
+      playsinline
+    ></audio>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
